@@ -69,14 +69,18 @@ jobs:
         env:
           NUC_DEPLOY_KEY_B64: ${{ secrets.NUC_DEPLOY_KEY_B64 }}
           DEPLOY_TARGET: ${{ secrets.DEPLOY_TARGET }}
-          NUC_HOST_KEY: '10.0.0.56 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDXG1FuUR5ues37EaZ25p6LtmOs9C5mcr3aVo9nAqU1Z'
+          # The host part comes from DEPLOY_TARGET, so no address is written here or in the log.
+          NUC_HOST_PUBKEY: 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDXG1FuUR5ues37EaZ25p6LtmOs9C5mcr3aVo9nAqU1Z'
         run: |
-          : "${DEPLOY_TARGET:?DEPLOY_TARGET secret is not set}"
+          test -n "$DEPLOY_TARGET"
+          test -n "$NUC_DEPLOY_KEY_B64"
+          host=${DEPLOY_TARGET#*@}
+          echo "::add-mask::$host"
           umask 077
           key=$(mktemp)
           hosts=$(mktemp)
           trap 'rm -f "$key" "$hosts"' EXIT
           printf '%s' "$NUC_DEPLOY_KEY_B64" | base64 -d > "$key"
-          printf '%s\n' "$NUC_HOST_KEY" > "$hosts"
+          printf '%s %s\n' "$host" "$NUC_HOST_PUBKEY" > "$hosts"
           ssh -i "$key" -o IdentitiesOnly=yes -o BatchMode=yes -o ConnectTimeout=15 \
             -o UserKnownHostsFile="$hosts" -o StrictHostKeyChecking=yes "$DEPLOY_TARGET"

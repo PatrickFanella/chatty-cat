@@ -174,10 +174,13 @@ jobs:
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
           # Cloudflare in front of git.subcult.tv refuses request bodies over 100 MB, and each
           # app is larger, so uploads go to Almaz's Caddy on the LAN. That hop is plain HTTP;
-          # the job token it carries expires when the job ends.
-          LAN_API: http://10.0.0.200/api/v1/repos/${{ github.repository }}
+          # the job token it carries expires when the job ends. FORGE_LAN_URL holds Caddy's
+          # LAN origin, so the address stays out of the log.
+          FORGE_LAN_URL: ${{ secrets.FORGE_LAN_URL }}
         run: |
           set -eu
+          test -n "$FORGE_LAN_URL"
+          LAN_API="$FORGE_LAN_URL/api/v1/repos/$GITHUB_REPOSITORY"
           mkdir assets
           find downloads -type f ! -name 'smoke-*.png' -exec mv {} assets/ \;
           (cd assets && sha256sum * > SHA256SUMS)
