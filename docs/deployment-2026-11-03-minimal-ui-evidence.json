@@ -5,7 +5,7 @@
   "Verify / Frontend tests and build (push)": "success"
  },
  "build": {
-  "host": "dozor",
+  "host": "monitoring host",
   "builder": "node:24-alpine with Go 1.27.2 from golang:1.27.2-alpine",
   "node": "v24.22.2",
   "go": "go1.27.2 linux/amd64",
@@ -56,7 +56,7 @@
   "filesVerified": 4038
  },
  "runtime": {
-  "host": "nuc",
+  "host": "production server",
   "release": "releases/chatty-cat-8a80132-20261103",
   "imageTag": "chatty-cat:8a80132-20261103",
   "image": "sha256:cbedbc1190ea04ef9d7f277a3d2c0361f00aafd1fcc5ed09e788327b5340d28a",

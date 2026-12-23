@@ -9,7 +9,7 @@
   "server": "bin/chatthing sha256 1d598d612ac017fe94f6f2b68754012868ac839f8a23f530c9f7ace394232c0f, CHATTHING_ENV_FILE=/dev/null, loopback, anonymous read-only chat"
  },
  "environment": {
-  "host": "dozor",
+  "host": "monitoring host",
   "cpu": "Intel Core i5-4570S, 4 logical CPUs",
   "gpu": "Intel HD Graphics 4600 (HSW GT2), Mesa 25.0.7 via ANGLE OpenGL ES 3.2",
   "browser": "Chromium 141.0.7390.37 (Playwright build 1194), --headless=new --enable-gpu --ignore-gpu-blocklist --use-angle=gl-egl, 1280x800",

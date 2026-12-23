@@ -5,7 +5,7 @@ is deployed at https://chat.subcult.tv. It includes the lazy panel lifecycle,
 on-demand reference data and visibility-aware clocks. The subsequent #136 emote
 work is not part of this release.
 
-NUC runs `chatty-cat-chat-1` with immutable image
+The production server runs `chatty-cat-chat-1` with immutable image
 `sha256:6b3c8d9fc77b62ec31fafedfe561dda446cc54eb9d22260c263522e7aec870f7`.
 The current link selects `releases/chatty-cat-3b87d3a-20261015` under
 `/srv/apps/projects/chatty-cat`. The earlier systemd unit is inactive; the actual

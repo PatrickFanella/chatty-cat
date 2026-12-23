@@ -103,7 +103,7 @@ acceptance record. Record the observed result and browser/version when available
 ### Firefox 0.1.4 verification
 
 On November 4, 2026, an unsigned temporary install in Firefox 153.6.0 ESR on
-Dozor passed a native extension round trip: the real popup generated a pairing
+the monitoring host passed a native extension round trip: the real popup generated a pairing
 code, the content-script relay paired the app tab, the popup staged `#hasanabi`
 from an active Twitch tab, the app page received it, and explicit unpair succeeded.
 The test used synthetic account 42 and direct protocol messages on the real app
@@ -112,7 +112,7 @@ not establish Mozilla signing or owner acceptance in an updated signed-in UI.
 
 `web-ext` 10.8.0 reported zero errors, warnings and notices. The frontend suite
 passed 1,041 tests with a 15-second local timeout; the unchanged whispers render
-test exceeds the default five-second limit on Dozor. The production build and
+test exceeds the default five-second limit on the monitoring host. The production build and
 bundle-budget checks passed. Tests cover the Firefox relay's origin/frame/ID
 checks, popup-only actions, pairing and receipt, plus the existing Chromium
 lifecycle and review checks.

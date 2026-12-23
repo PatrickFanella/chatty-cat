@@ -4,7 +4,7 @@ Merged main `2cb440e01df13317c59403cbdbe5e94d120de1f4`, through #179,
 is deployed at https://chat.subcult.tv. Both merged-main checks passed before
 activation. This fixes a pending saved reader overriding an explicit jump to live.
 
-NUC selects `releases/chatty-cat-2cb440e-20261019`, with immutable image
+The production server selects `releases/chatty-cat-2cb440e-20261019`, with immutable image
 `sha256:8a8718fe8b0de0cfd111b892da72e34c715a870a771a2b7afee7097fe8b68ebb`.
 All 4,041 manifest hashes matched. Isolated staging passed readiness and selected
 packaged hashes; the source archive rebuilt and reproduced five selected HTML,

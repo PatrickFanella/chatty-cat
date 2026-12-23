@@ -6,7 +6,7 @@ on:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  # Runs only on main and gates the NUC deploy, so a newer push waits for the
+  # Runs only on main and gates the production deploy, so a newer push waits for the
   # running one instead of cancelling it.
   cancel-in-progress: false
 
@@ -58,14 +58,14 @@ jobs:
     name: Deploy to production
     needs: [go, web]
     # Only a push to main deploys. The key in NUC_DEPLOY_KEY can do nothing but run
-    # NUC's fixed chatty-cat-autodeploy, which fetches main itself, requires these
+    # the production server's fixed chatty-cat-autodeploy, which fetches main itself, requires these
     # checks to have passed on that commit and skips releases with no shipped change.
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    # Homelab deploy keys accept only Kvant's address (Kvant and its Kuznya VM); the kvant label keeps this job off Buran.
+    # The deploy keys accept only the deploy runners' address, so this job needs their label.
     runs-on: [ubuntu-latest, kvant]
     timeout-minutes: 30
     steps:
-      - name: Run the guarded deploy on NUC
+      - name: Run the guarded deploy on the production server
         env:
           NUC_DEPLOY_KEY_B64: ${{ secrets.NUC_DEPLOY_KEY_B64 }}
           DEPLOY_TARGET: ${{ secrets.DEPLOY_TARGET }}

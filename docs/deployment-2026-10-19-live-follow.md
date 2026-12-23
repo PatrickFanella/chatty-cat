@@ -5,7 +5,7 @@ is deployed at https://chat.subcult.tv. Both merged-main checks passed before
 activation. This release includes the earlier floating-panel repair and the
 virtual-log observer/scroll-event changes.
 
-NUC selects `releases/chatty-cat-4a97004-20261019`, with immutable image
+The production server selects `releases/chatty-cat-4a97004-20261019`, with immutable image
 `sha256:8b02849126f2d00f48d71f6162d7697412ad6047d9f056d0b2c44026c01d1b5c`.
 All 4,041 manifest hashes matched. Isolated staging passed readiness and selected
 binary/HTML/main/worker/source checks. The source archive rebuilt successfully

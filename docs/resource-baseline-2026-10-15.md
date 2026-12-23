@@ -10,7 +10,7 @@ future workload changes against fresh samples with their exact source recorded.
 
 ## Environment and method
 
-Kvant: AMD Ryzen 9 9900X, 24 logical CPUs, Linux 7.2.5-4-omarchy. The collaborative
+The development host: AMD Ryzen 9 9900X, 24 logical CPUs, Linux 7.2.5-4-omarchy. The collaborative
 Chromium browser reported Chrome 154.0.0.0 on Linux and a 1280×800 viewport. The
 local combined Go/frontend service listened on loopback port 4181, with
 `CHATTHING_ENV_FILE=/dev/null`; no OAuth credentials, sync/upload store or IRC

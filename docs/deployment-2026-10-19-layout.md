@@ -5,7 +5,7 @@ is deployed at https://chat.subcult.tv. Both merged-main checks passed before
 activation. This includes the content-height guard for layout-clamped scrolls
 and explicit user-input handling, in addition to #179's delayed-reader repair.
 
-NUC selects `releases/chatty-cat-1f64fb9-20261019`, with immutable image
+The production server selects `releases/chatty-cat-1f64fb9-20261019`, with immutable image
 `sha256:d5ec9332c63d5f70f3cc1a11bb32e1bfecab1587f055a53b4f47641543948c91`.
 All 4,041 manifest hashes matched. Staging passed readiness and selected packaged
 hashes, then its temporary container was removed. Rebuilding the public source

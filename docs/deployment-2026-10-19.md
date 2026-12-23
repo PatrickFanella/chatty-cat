@@ -7,7 +7,7 @@ new resource attribution counters. #137's performance acceptance remains open.
 The floating-panel ResizeObserver repair prepared afterward is not included.
 
 The final selector is `releases/chatty-cat-bd2e2bf-source2-20261019` under
-`/srv/apps/projects/chatty-cat` on NUC. Its immutable image is
+`/srv/apps/projects/chatty-cat` on the production server. Its immutable image is
 `sha256:95d8e88271900f9dabb245adbee959387e7049bbacb8036d10f7ade282f5081d`.
 The application binary and frontend come from a clean checkout of the merged
 commit. The release builder passed strict TypeScript and production compilation;

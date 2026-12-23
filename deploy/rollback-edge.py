@@ -1,7 +1,11 @@
 #!/usr/bin/env python3
-"""Restore the pre-deployment Caddy config only if nobody has edited it since."""
+"""Restore the pre-deployment Caddy config only if nobody has edited it since.
+
+Requires the SERVER_ROOT environment variable (the edge server management root).
+"""
 import argparse
 import hashlib
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -13,8 +17,11 @@ args = parser.parse_args()
 if not re.fullmatch(r'\d{8}T\d{6}Z', args.release):
     parser.error('release must be a UTC deployment timestamp')
 
-recovery = Path('/opt/server/management/data/chatty-cat-recovery') / args.release
-config = Path('/opt/server/management/config/caddy/Caddyfile')
+server_root = os.environ.get('SERVER_ROOT')
+if not server_root:
+    raise SystemExit('Set SERVER_ROOT to the edge server management root before running this script')
+recovery = Path(server_root) / 'management/data/chatty-cat-recovery' / args.release
+config = Path(server_root) / 'management/config/caddy/Caddyfile'
 current = config.read_bytes()
 expected = (recovery / 'Caddyfile.after.sha256').read_text().strip()
 if hashlib.sha256(current).hexdigest() != expected:

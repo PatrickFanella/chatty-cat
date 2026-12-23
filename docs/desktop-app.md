@@ -38,7 +38,7 @@ private, downloading a release needs a Gitea sign-in.
 
 Each app is larger than the 100 MB request limit of Cloudflare, which sits in
 front of git.subcult.tv. The publish job therefore uploads to Gitea through
-Almaz's Caddy on the LAN, and Gitea's attachment limit is 500 MB. A failed publish
+the edge server's Caddy on the LAN, and Gitea's attachment limit is 500 MB. A failed publish
 can be rerun from the Actions page on `main`: it reuses the release and skips
 files already uploaded.
 
@@ -151,7 +151,7 @@ xvfb-run -a desktop/dist/linux-unpacked/chatty-cat --smoke=/tmp/smoke.png
 ```
 
 CI runs it on Linux under Xvfb with `--no-sandbox`, because the job runs as root,
-and on the soyuz macOS runner, where it also checks the signature with
+and on the macOS runner, where it also checks the signature with
 `codesign --verify`.
 
 The browser build needs only Go, Node 24 and Python 3, and cross-compiles both
@@ -170,14 +170,14 @@ would open.
 
 ## Verification, November 3, 2026
 
-On Dozor (Debian 13), from `9b774a4` plus this change, the unpacked app and the
+On the monitoring host (Debian 13), from `9b774a4` plus this change, the unpacked app and the
 AppImage (with `APPIMAGE_EXTRACT_AND_RUN=1`) both passed the smoke check. Each
 started the bundled server, reached `connected` and rendered 35 live #hasanabi
 rows with emotes, badges and stream information. No server process remained
 after quitting. Without FUSE the AppImage refused to start, as described above.
 The `.deb` was inspected but not installed.
 
-On November 4, Desktop run 18201 built `4402a89` on soyuz (Apple Silicon).
+On November 4, Desktop run 18201 built `4402a89` on the Mac runner (Apple Silicon).
 `codesign --verify --deep --strict` accepted the ad-hoc signature, and the smoke
 check reached `connected` with 35 live rows. Nobody has yet opened the
 downloaded dmg on a Mac, so the Gatekeeper first-open steps above are untested.

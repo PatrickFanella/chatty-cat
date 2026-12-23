@@ -6,7 +6,7 @@ activation. This release includes the later panel, emote and storage-worker stag
 that followed the October 15 release. It does not complete issue #137 or the
 remaining resource/provider qualification gates.
 
-NUC runs `chatty-cat-chat-1` with immutable image
+The production server runs `chatty-cat-chat-1` with immutable image
 `sha256:8f31931f83ab9298290990a56e711bb37c1045227cf0d5d4621de201df32e239`.
 The current link selects `releases/chatty-cat-b95b7fb-20261016` under
 `/srv/apps/projects/chatty-cat`. The actual previous image was

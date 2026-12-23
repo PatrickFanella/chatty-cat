@@ -64,7 +64,7 @@ updates:
     ignore:
       - dependency-name: '*'
         update-types: ['version-update:semver-major']
-      # The Go image follows .go-version and the NUC builder; bump them together by hand.
+      # The Go image follows .go-version and the production server builder; bump them together by hand.
       - dependency-name: golang
     groups:
       docker:

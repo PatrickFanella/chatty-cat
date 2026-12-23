@@ -1,15 +1,15 @@
-# Automatic production deploy on NUC
+# Automatic production deploy on the production server
 
 Every push to `main` runs the Verify workflow. Once its Go and frontend jobs
-pass, the **Deploy to production** job deploys that commit to NUC. A deploy
+pass, the **Deploy to production** job deploys that commit to the production server. A deploy
 restarts the service, which ends all in-memory sign-in sessions, so it is skipped
 when nothing that ships in the release changed (for example a docs-only merge).
 
 ## How it works
 
-1. **CI job:** connects to `onnwee@10.0.0.56` with the `NUC_DEPLOY_KEY`
-   repository secret and passes no input. NUC's `authorized_keys` restricts that
-   key to `restrict,from="10.0.0.0/24",command="/usr/local/bin/chatty-cat-autodeploy"`,
+1. **CI job:** connects to `onnwee@192.0.2.56` with the `NUC_DEPLOY_KEY`
+   repository secret and passes no input. The production server's `authorized_keys` restricts that
+   key to `restrict,from="192.0.2.0/24",command="/usr/local/bin/chatty-cat-autodeploy"`,
    so it can do nothing else. The host key is pinned in the workflow.
 2. **`chatty-cat-autodeploy`:** runs as `onnwee`. It fetches `main` with the
    `subcult-agent` credential helper and requires both Verify push checks to have
@@ -35,7 +35,7 @@ when nothing that ships in the release changed (for example a docs-only merge).
 A lock file allows one deploy at a time. Releases, images and recovery
 checkpoints are kept; nothing is pruned automatically.
 
-## Installed files on NUC
+## Installed files on the production server
 
 | Path | Owner | Source |
 | --- | --- | --- |
@@ -67,13 +67,13 @@ start with the current settings, so do not roll back or redeploy to them.
 
 ## Operating it
 
-- Deploy the current green `main` by hand: `chatty-cat-autodeploy` on NUC.
+- Deploy the current green `main` by hand: `chatty-cat-autodeploy` on the production server.
 - Build and stage without activating: `chatty-cat-autodeploy --stage-only`. Delete
   the staged release, its checkpoint and its image afterwards.
 - Roll back the live release:
   `sudo python3 /usr/local/lib/chatty-cat-deploy/release.py check <name>`, then
   `... rollback <name>`, where `<name>` is the target of `current`.
 - Turn automatic deploys off: remove the `chatty-cat-actions-deploy` line from
-  `~onnwee/.ssh/authorized_keys` on NUC. The CI job then fails and nothing deploys.
+  `~onnwee/.ssh/authorized_keys` on the production server. The CI job then fails and nothing deploys.
   The copy from before installation is in
   `~/.local/state/chatty-cat-autodeploy/authorized_keys.before-20261104`.

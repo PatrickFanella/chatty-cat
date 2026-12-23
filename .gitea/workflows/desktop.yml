@@ -173,7 +173,7 @@ jobs:
         env:
           TOKEN: ${{ secrets.GITHUB_TOKEN }}
           # Cloudflare in front of git.subcult.tv refuses request bodies over 100 MB, and each
-          # app is larger, so uploads go to Almaz's Caddy on the LAN. That hop is plain HTTP;
+          # app is larger, so uploads go to the production server's Caddy on the LAN. That hop is plain HTTP;
           # the job token it carries expires when the job ends. FORGE_LAN_URL holds Caddy's
           # LAN origin, so the address stays out of the log.
           FORGE_LAN_URL: ${{ secrets.FORGE_LAN_URL }}

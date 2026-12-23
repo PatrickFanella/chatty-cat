@@ -1,16 +1,16 @@
 # Live testing deployment
 
 > This is a record of the October 2026 live test. Production no longer runs as
-> `chatty-cat.service`; it runs as a Compose container on NUC and deploys
+> `chatty-cat.service`; it runs as a Compose container on the production server and deploys
 > automatically from `main`. See [deploy/nuc/README.md](../deploy/nuc/README.md)
 > for the current setup and rollback.
 
 The owner authorized deploying the current build on October 11, 2026 after
 Twitch rejected the preview browser.
 
-Release `20261011T232722Z` runs on NUC as `chatty-cat.service`, listening on
-`10.0.0.56:3075`. Only Almaz is allowed through its ingress firewall rule.
-Almaz's Caddy routes `chat.subcult.tv` through the existing wildcard tunnel.
+Release `20261011T232722Z` runs on the production server as `chatty-cat.service`, listening on
+`192.0.2.56:3075`. Only the edge server is allowed through its ingress firewall rule.
+The edge server's Caddy routes `chat.subcult.tv` through the existing wildcard tunnel.
 OAuth uses the registered `https://chat.subcult.tv/api/auth/callback`.
 
 The release directory is `/srv/apps/projects/chatty-cat/releases/20261011T232722Z`.
@@ -33,15 +33,15 @@ treated as an application failure.
 
 ## Rollback
 
-Almaz retains the previous Caddyfile and post-deployment hash under
-`/opt/server/management/data/chatty-cat-recovery/20261011T232722Z`. Its rollback
+The edge server retains the previous Caddyfile and post-deployment hash under
+`$SERVER_ROOT/management/data/chatty-cat-recovery/20261011T232722Z`. Its rollback
 guard passed in `--check` mode and refuses subsequent unrelated Caddyfile edits.
-NUC's service rollback check also passed. Actual rollback has not been executed.
+The production server's service rollback check also passed. Actual rollback has not been executed.
 
 ```sh
-# On Almaz: withdraw the route first.
-sudo python3 /opt/server/management/data/chatty-cat-recovery/20261011T232722Z/rollback-edge.py 20261011T232722Z
-# On NUC: stop this service and remove only its ingress rule.
+# On the edge server: withdraw the route first.
+sudo SERVER_ROOT=$SERVER_ROOT python3 $SERVER_ROOT/management/data/chatty-cat-recovery/20261011T232722Z/rollback-edge.py 20261011T232722Z
+# On the production server: stop this service and remove only its ingress rule.
 sudo /srv/apps/projects/chatty-cat/recovery/rollback-service.sh
 ```
 
@@ -59,7 +59,7 @@ logout, expiry recovery, whispers and moderation remain separate checks.
 
 ## October 11 evening update
 
-NUC now runs release `20261012T000818Z` (UTC), retaining the prior release.
+The production server now runs release `20261012T000818Z` (UTC), retaining the prior release.
 It includes four public metadata adapters, rate/burst details, page-observation
 gaps and the other tested continuation changes. The service is active with zero
 restarts after activation; auth remains enabled. Tests: 229 frontend tests,

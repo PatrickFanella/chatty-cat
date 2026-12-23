@@ -2,7 +2,7 @@
 
 ## Deployed release
 
-NUC runs merged commit `26ea533c486ec21ee018dbf318d03b5fc22eff68`, including M5
+The production server runs merged commit `26ea533c486ec21ee018dbf318d03b5fc22eff68`, including M5
 implementations and the #126 opaque-cache correction. The immutable image is
 `sha256:12874baa1d0388610e7693036d3aab48f7f02b37aa92984d1f2b579302da477d`.
 All 3,971 release hashes matched the clean manifest before activation. A separate
@@ -12,7 +12,7 @@ and the public main bundle, service worker and release-specific source archive
 match the manifest. Runtime is healthy with zero restarts.
 
 The prior image, current-link target, Compose files and private environment hash
-are retained in root-only `recovery/closeout-26ea533-20261014` on NUC. Its guarded
+are retained in root-only `recovery/closeout-26ea533-20261014` on the production server. Its guarded
 `rollback.py --check` passed. Activation included rollback on readiness/image
 failure; actual rollback was unnecessary. Existing upload/sync mounts, secrets,
 ingress and network configuration were retained. Backend restart required renewed
@@ -34,7 +34,7 @@ for version 1, with JavaScript/HTML/native/Lua compatibility explicitly unavaila
 
 ## #35 — accepted macOS external playback
 
-The native Go helper was built/installed on Soyuz with production origin and exact
+The native Go helper was built/installed on the Mac workstation with production origin and exact
 Streamlink/mpv paths. Production pairing/status and launch review did not launch
 processes before explicit confirmation. An observed-live followed channel,
 central_committee, supplied the real stream. A 360p request exited 1; the provider

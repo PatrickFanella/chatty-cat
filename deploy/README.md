@@ -57,7 +57,7 @@ acceptance remain unverified. No public deployment has occurred.
 
 ## Check and update
 
-Production on NUC deploys automatically from `main`; see [nuc/README.md](nuc/README.md).
+Production on production server deploys automatically from `main`; see [nuc/README.md](nuc/README.md).
 
 ```sh
 docker compose --env-file ../.env ps

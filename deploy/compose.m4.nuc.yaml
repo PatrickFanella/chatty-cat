@@ -1,4 +1,4 @@
-# NUC override for its existing compose.nuc.yaml release deployment.
+# Production server override for its existing compose.nuc.yaml release deployment.
 # Prepare these separate private directories for UID/GID 10001 before starting.
 services:
   chat:

@@ -4,9 +4,9 @@ Tested commit `58929944f62344f9b436b3fc11f01ad64f3939c1` is deployed at https://
 
 All 3,971 transferred artifact hashes matched the clean release manifest. Loopback staging verified readiness, enabled upload/sync configuration, signed-out private-route rejection and packaged binary/browser/source hashes. The correction staging used separate directories, avoiding the production sync writer. Staging was stopped and removed before activation. Activation guarded the previous image, current link, Compose file and private environment hash, and included automatic rollback on readiness/runtime mismatch. No rollback was needed.
 
-NUC runs `chatty-cat-chat-1` under `/srv/apps/projects/chatty-cat`, retaining UID/GID 10001, read-only root, 512 MiB memory and 128-PID limits. New dedicated `shared/uploads` and `shared/sync` directories are owned by 10001:10001 with mode 0700. `compose.m4.yaml` adds only those writable binds and explicitly configures BTTV/7TV event services and FFZ/Chatterino public catalogs. The existing private `shared/app.env`, listener, firewall, edge and DNS were not changed. Browser activity flags remain off by default and each activity session requires separate review/start.
+The production server runs `chatty-cat-chat-1` under `/srv/apps/projects/chatty-cat`, retaining UID/GID 10001, read-only root, 512 MiB memory and 128-PID limits. New dedicated `shared/uploads` and `shared/sync` directories are owned by 10001:10001 with mode 0700. `compose.m4.yaml` adds only those writable binds and explicitly configures BTTV/7TV event services and FFZ/Chatterino public catalogs. The existing private `shared/app.env`, listener, firewall, edge and DNS were not changed. Browser activity flags remain off by default and each activity session requires separate review/start.
 
-The checked-in [NUC override](../deploy/compose.m4.nuc.yaml) is used with the existing host-specific `compose.nuc.yaml` and root-only image selector. Validate without expanding secrets:
+The checked-in [production server override](../deploy/compose.m4.nuc.yaml) is used with the existing host-specific `compose.nuc.yaml` and root-only image selector. Validate without expanding secrets:
 
 ```sh
 sudo docker compose --env-file /srv/apps/projects/chatty-cat/image.env \

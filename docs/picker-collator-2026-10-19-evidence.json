@@ -24,7 +24,7 @@
       5.241692000000057
     ]
   },
-  "context": "Kvant Linux, Node 24.18.0, 3958 emoji and mixed emote codes, eight alternating pairs; concurrent browser storage qualification and local checks; local sorting microbenchmark only",
+  "context": "development host Linux, Node 24.18.0, 3958 emoji and mixed emote codes, eight alternating pairs; concurrent browser storage qualification and local checks; local sorting microbenchmark only",
   "mediansMs": {
     "baseline": 64.05529999999996,
     "candidate": 5.569295499999953

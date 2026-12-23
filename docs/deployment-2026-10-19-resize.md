@@ -11,7 +11,7 @@ an independent build of that archive reproduces the selected main, worker,
 overlay and HTML hashes without packaging supplements. Both merged-main hosted
 checks passed before activation.
 
-NUC selects `releases/chatty-cat-e2ec4e7-20261019`, with immutable image
+The production server selects `releases/chatty-cat-e2ec4e7-20261019`, with immutable image
 `sha256:a8ea94dbf5fa05f26637e30c84607fc159335613f92d2932b6427d09f7873079`.
 All 4,041 manifest hashes matched. An isolated staging container passed readiness
 and packaged binary/HTML/main/worker/source checks and was removed. Guarded

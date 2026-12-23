@@ -8,7 +8,7 @@ has the hashes.
 
 ## Release
 
-- **Build:** made on Dozor from a clean clone of `8a80132`, in a throwaway builder
+- **Build:** made on the monitoring host from a clean clone of `8a80132`, in a throwaway builder
   image with Node 24.22.2 and Go 1.27.2. The repository Dockerfile uses the same
   toolchain.
 - **Checks:** `scripts/build-release.py` ran the strict build and all bundle
@@ -60,7 +60,7 @@ not deployed yet.
 
 ## Rollback
 
-On NUC, after checking for later changes:
+On the production server, after checking for later changes:
 
 ```sh
 sudo python3 /srv/apps/projects/chatty-cat/recovery/storage-8a80132-20261103/deploy.py check

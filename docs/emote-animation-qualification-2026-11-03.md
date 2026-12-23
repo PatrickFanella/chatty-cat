@@ -62,7 +62,7 @@ build. These are within run-to-run noise.
 
 ## Environment and method
 
-- **Host:** Dozor: Intel Core i5-4570S (4 logical CPUs), Intel HD Graphics 4600,
+- **Host:** the monitoring host: Intel Core i5-4570S (4 logical CPUs), Intel HD Graphics 4600,
   Debian 13. Unrelated services kept the load average at about 2.
 - **Browser:** Chromium 141.0.7390.37 at 1280×800, launched with
   `--headless=new --enable-gpu --ignore-gpu-blocklist --use-angle=gl-egl`.
